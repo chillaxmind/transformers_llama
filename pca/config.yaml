@@ -1,0 +1,63 @@
+# pca config for huggingface/transformers.
+# Scope: src/transformers/models/llama.
+---
+# Schema: .pi/skills/pseudo-code-agent/references/template-schema.md
+#
+# Two INDEPENDENT templates:
+#   annotate.template   (T_annotate) drives Op1/L1/per-file spec.
+#   pseudocode.template (T_pseudo) drives Op2/L2 human steering surface.
+
+dirs:
+  annotated: pca/annotated
+  pseudo: pca/pseudo
+  logs: pca/logs
+  changes: openspec/changes
+
+annotate:
+  template:
+    marker: "@pca"
+    sections:
+      - name: PURPOSE
+        prompt: "What is the primary responsibility of this code?"
+      - name: DEPENDS_ON
+        prompt: "What does this code depend on externally
+          (modules, classes, configs, files), and why?"
+      - name: BEHAVIOR
+        prompt: "What does this code do, step by step?"
+      - name: INVARIANTS
+        prompt: "What conditions must always hold for this code to be correct?"
+      - name: EDGE_CASES
+        prompt: "What boundary and error cases does this code handle?"
+
+pseudocode:
+  template:
+    marker: "@pca"
+    sections:
+      - name: BEHAVIOR
+        prompt: "What does this code do, step by step?"
+
+# Files with zero discoverable functions are REFUSED by default. Opt in
+# non-function files here (gitignore-style globs).
+wholeFile:
+  - "**/__init__.py"
+
+# STRICT extension→{language, comment} map. Unmapped extensions are REFUSED.
+# `symbolRule` (optional) filters LLM function discovery.
+languages:
+  .py:
+    language: python
+    comment: line
+    # Widest coverage by default; modular files mix classes, methods, and
+    # top-level helpers — keep discovery broad so nothing is missed.
+  .sh:
+    language: shell
+    comment: line
+  .sql:
+    language: sql
+    comment: line
+  .yaml:
+    language: yaml
+    comment: line
+  .yml:
+    language: yaml
+    comment: line

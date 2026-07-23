@@ -1,0 +1,166 @@
+capabilities:
+  llama-package-exports:
+    spec: openspec/specs/llama-package-exports.spec.md
+    members:
+      - src/transformers/models/llama/__init__.py
+    memberSpecHashes: {}
+  llama-configuration:
+    spec: openspec/specs/llama-configuration.spec.md
+    members:
+      - src/transformers/models/llama/configuration_llama.py
+    memberSpecHashes: {}
+  llama-modeling:
+    spec: openspec/specs/llama-modeling.spec.md
+    members:
+      - src/transformers/models/llama/modeling_llama.py
+    memberSpecHashes: {}
+  llama-tokenization:
+    spec: openspec/specs/llama-tokenization.spec.md
+    members:
+      - src/transformers/models/llama/tokenization_llama.py
+    memberSpecHashes: {}
+  llama-checkpoint-conversion:
+    spec: openspec/specs/llama-checkpoint-conversion.spec.md
+    members:
+      - src/transformers/models/llama/convert_llama_weights_to_hf.py
+    memberSpecHashes: {}
+entries:
+  - id: src/transformers/models/llama/__init__.py
+    original: src/transformers/models/llama/__init__.py
+    annotated: pca/annotated/src/transformers/models/llama/__init__.py
+    log: pca/logs/src/transformers/models/llama/__init__.md
+    pseudo: pca/pseudo/src/transformers/models/llama/__init__.md
+    spec: pca/specs/src/transformers/models/llama/__init__.md
+    capabilities:
+      - llama-package-exports
+    mode: null
+    symbols: {}
+    provisional: []
+    hashes: {}
+    lastOp: discover
+    syncedAt: '2026-07-23T19:34:29Z'
+    pendingChange: null
+  - id: src/transformers/models/llama/configuration_llama.py
+    original: src/transformers/models/llama/configuration_llama.py
+    annotated: pca/annotated/src/transformers/models/llama/configuration_llama.py
+    log: pca/logs/src/transformers/models/llama/configuration_llama.md
+    pseudo: pca/pseudo/src/transformers/models/llama/configuration_llama.md
+    spec: pca/specs/src/transformers/models/llama/configuration_llama.md
+    capabilities:
+      - llama-configuration
+    mode: null
+    symbols: {}
+    provisional: []
+    hashes: {}
+    lastOp: discover
+    syncedAt: '2026-07-23T19:34:29Z'
+    pendingChange: null
+  - id: src/transformers/models/llama/modeling_llama.py
+    original: src/transformers/models/llama/modeling_llama.py
+    annotated: pca/annotated/src/transformers/models/llama/modeling_llama.py
+    log: pca/logs/src/transformers/models/llama/modeling_llama.md
+    pseudo: pca/pseudo/src/transformers/models/llama/modeling_llama.md
+    spec: pca/specs/src/transformers/models/llama/modeling_llama.md
+    capabilities:
+      - llama-modeling
+    mode: auto
+    symbols:
+      LlamaRMSNorm.__init__:
+        pseudoAnchor: '## LlamaRMSNorm.__init__'
+        markerLine: 54
+      LlamaRMSNorm.forward:
+        pseudoAnchor: '## LlamaRMSNorm.forward'
+        markerLine: 74
+      LlamaRMSNorm.extra_repr:
+        pseudoAnchor: '## LlamaRMSNorm.extra_repr'
+        markerLine: 93
+      LlamaRotaryEmbedding.__init__:
+        pseudoAnchor: '## LlamaRotaryEmbedding.__init__'
+        markerLine: 112
+      LlamaRotaryEmbedding.compute_default_rope_parameters:
+        pseudoAnchor: '## LlamaRotaryEmbedding.compute_default_rope_parameters'
+        markerLine: 140
+      LlamaRotaryEmbedding.forward:
+        pseudoAnchor: '## LlamaRotaryEmbedding.forward'
+        markerLine: 182
+      rotate_half:
+        pseudoAnchor: '## rotate_half'
+        markerLine: 210
+      apply_rotary_pos_emb:
+        pseudoAnchor: '## apply_rotary_pos_emb'
+        markerLine: 229
+      LlamaMLP.__init__:
+        pseudoAnchor: '## LlamaMLP.__init__'
+        markerLine: 268
+      LlamaMLP.forward:
+        pseudoAnchor: '## LlamaMLP.forward'
+        markerLine: 290
+      repeat_kv:
+        pseudoAnchor: '## repeat_kv'
+        markerLine: 307
+      eager_attention_forward:
+        pseudoAnchor: '## eager_attention_forward'
+        markerLine: 331
+      LlamaAttention.__init__:
+        pseudoAnchor: '## LlamaAttention.__init__'
+        markerLine: 372
+      LlamaAttention.forward:
+        pseudoAnchor: '## LlamaAttention.forward'
+        markerLine: 407
+      LlamaDecoderLayer.__init__:
+        pseudoAnchor: '## LlamaDecoderLayer.__init__'
+        markerLine: 461
+      LlamaDecoderLayer.forward:
+        pseudoAnchor: '## LlamaDecoderLayer.forward'
+        markerLine: 483
+      LlamaModel.__init__:
+        pseudoAnchor: '## LlamaModel.__init__'
+        markerLine: 548
+      LlamaModel.forward:
+        pseudoAnchor: '## LlamaModel.forward'
+        markerLine: 576
+      LlamaForCausalLM.__init__:
+        pseudoAnchor: '## LlamaForCausalLM.__init__'
+        markerLine: 650
+      LlamaForCausalLM.forward:
+        pseudoAnchor: '## LlamaForCausalLM.forward'
+        markerLine: 671
+    provisional: []
+    hashes:
+      original: sha256:46d313ec0f1116bcc1bb7f2379467ab249c140415c64fb758e2d5915cd8b89a5
+      annotated: sha256:9e408866478078aea5c6d92b7ac8e57624ce266def2f4d538225a6378f65f701
+    lastOp: pseudocode
+    syncedAt: '2026-07-23T19:42:07Z'
+    pendingChange: null
+    annotateTemplateHash: sha256:b1166212ea81eaebaf2eb6c1fb6b21bd88669a8703572e0402345c93d00ab302
+    pseudocodeTemplateHash: sha256:0807114495d0087ebd2737cbd63bc3661339a841c8006a0bd7bdada72f323a9c
+  - id: src/transformers/models/llama/tokenization_llama.py
+    original: src/transformers/models/llama/tokenization_llama.py
+    annotated: pca/annotated/src/transformers/models/llama/tokenization_llama.py
+    log: pca/logs/src/transformers/models/llama/tokenization_llama.md
+    pseudo: pca/pseudo/src/transformers/models/llama/tokenization_llama.md
+    spec: pca/specs/src/transformers/models/llama/tokenization_llama.md
+    capabilities:
+      - llama-tokenization
+    mode: null
+    symbols: {}
+    provisional: []
+    hashes: {}
+    lastOp: discover
+    syncedAt: '2026-07-23T19:34:29Z'
+    pendingChange: null
+  - id: src/transformers/models/llama/convert_llama_weights_to_hf.py
+    original: src/transformers/models/llama/convert_llama_weights_to_hf.py
+    annotated: pca/annotated/src/transformers/models/llama/convert_llama_weights_to_hf.py
+    log: pca/logs/src/transformers/models/llama/convert_llama_weights_to_hf.md
+    pseudo: pca/pseudo/src/transformers/models/llama/convert_llama_weights_to_hf.md
+    spec: pca/specs/src/transformers/models/llama/convert_llama_weights_to_hf.md
+    capabilities:
+      - llama-checkpoint-conversion
+    mode: null
+    symbols: {}
+    provisional: []
+    hashes: {}
+    lastOp: discover
+    syncedAt: '2026-07-23T19:34:29Z'
+    pendingChange: null
